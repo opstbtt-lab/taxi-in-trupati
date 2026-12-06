@@ -1,4 +1,4 @@
-import { sql } from '../config/db.js';
+import { pool } from '../config/db.js';
 import { generateInitiateHash, verifyResponseHash } from '../utils/easebuzz.js';
 import { sendPaymentConfirmationEmails } from '../utils/emailService.js';
 
@@ -103,31 +103,14 @@ export const initiatePayment = async (req, res) => {
     const surl = `${BACKEND_URL}/api/payments/callback`;
     const furl = `${BACKEND_URL}/api/payments/callback`;
 
-    // Persist initiated payment in Neon DB (storing the exact returnUrl securely)
-    if (sql) {
-      await sql`
-        INSERT INTO payments (
-          txnid,
-          amount,
-          firstname,
-          email,
-          phone,
-          productinfo,
-          return_url,
-          status
-        ) VALUES (
-          ${txnid},
-          ${formattedAmount},
-          ${cleanFirstName},
-          ${email || null},
-          ${cleanPhone},
-          ${cleanProductInfo},
-          ${returnUrl},
-          'initiated'
-        )
-        ON CONFLICT (txnid) DO UPDATE SET
-          return_url = EXCLUDED.return_url;
-      `;
+    // Persist initiated payment in MySQL DB (storing the exact returnUrl securely)
+    if (pool) {
+      await pool.execute(
+        `INSERT INTO payments (txnid, amount, firstname, email, phone, productinfo, return_url, status)
+         VALUES (?, ?, ?, ?, ?, ?, ?, 'initiated')
+         ON DUPLICATE KEY UPDATE return_url = VALUES(return_url)`,
+        [txnid, formattedAmount, cleanFirstName, email || null, cleanPhone, cleanProductInfo, returnUrl]
+      );
     }
 
     // Prepare URL-encoded form data for Easebuzz
@@ -204,33 +187,26 @@ export const handleEasebuzzCallback = async (req, res) => {
 
     const paymentStatus = (isValid && status?.toLowerCase() === 'success') ? 'SUCCESS' : 'FAILED';
 
-    if (sql && txnid) {
-      await sql`
-        UPDATE payments
-        SET 
-          easebuzz_id = ${easepayid || null},
-          status = ${paymentStatus},
-          payment_mode = ${mode || null},
-          error_message = ${error_Message || null},
-          raw_response = ${JSON.stringify(callbackData)},
-          updated_at = CURRENT_TIMESTAMP
-        WHERE txnid = ${txnid};
-      `;
+    if (pool && txnid) {
+      await pool.execute(
+        `UPDATE payments
+         SET easebuzz_id = ?, status = ?, payment_mode = ?, error_message = ?, raw_response = ?, updated_at = CURRENT_TIMESTAMP
+         WHERE txnid = ?`,
+        [easepayid || null, paymentStatus, mode || null, error_Message || null, JSON.stringify(callbackData), txnid]
+      );
 
       // Update related booking if txnid matches
-      await sql`
-        UPDATE bookings
-        SET 
-          payment_status = ${paymentStatus.toLowerCase()},
-          payment_txnid = ${txnid}
-        WHERE payment_txnid = ${txnid};
-      `;
+      await pool.execute(
+        'UPDATE bookings SET payment_status = ?, payment_txnid = ? WHERE payment_txnid = ?',
+        [paymentStatus.toLowerCase(), txnid, txnid]
+      );
 
       // Trigger automatic invoice email to customer and admin
       if (paymentStatus === 'SUCCESS') {
-        const paymentRecords = await sql`
-          SELECT * FROM payments WHERE txnid = ${txnid} LIMIT 1;
-        `;
+        const [paymentRecords] = await pool.execute(
+          'SELECT * FROM payments WHERE txnid = ? LIMIT 1',
+          [txnid]
+        );
         const record = paymentRecords?.[0] || {};
 
         sendPaymentConfirmationEmails({
@@ -249,9 +225,9 @@ export const handleEasebuzzCallback = async (req, res) => {
 
     // Determine accurate frontend redirect URL from saved DB record, callback data, or request headers
     let frontendTarget = DEFAULT_FRONTEND_URL.replace(/\/+$/, '');
-    if (sql && txnid) {
+    if (pool && txnid) {
       try {
-        const rows = await sql`SELECT return_url FROM payments WHERE txnid = ${txnid} LIMIT 1;`;
+        const [rows] = await pool.execute('SELECT return_url FROM payments WHERE txnid = ? LIMIT 1', [txnid]);
         if (rows?.[0]?.return_url) {
           frontendTarget = rows[0].return_url.replace(/\/+$/, '');
         }
@@ -314,13 +290,11 @@ export const handleEasebuzzCallback = async (req, res) => {
  */
 export const getAllPayments = async (req, res) => {
   try {
-    if (!sql) {
+    if (!pool) {
       return res.status(503).json({ success: false, message: 'Database not connected.' });
     }
 
-    const payments = await sql`
-      SELECT * FROM payments ORDER BY created_at DESC;
-    `;
+    const [payments] = await pool.query('SELECT * FROM payments ORDER BY created_at DESC');
 
     res.status(200).json({ success: true, count: payments.length, data: payments });
   } catch (error) {

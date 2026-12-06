@@ -202,7 +202,7 @@ function HomeFleetSlideCard({ v, onBook }) {
           style={{ width: '100%', marginTop: 'auto', background: 'linear-gradient(135deg, #0284c7, #0369a1)', borderColor: '#0284c7', fontSize: '0.85rem', padding: '0.6rem 0.75rem', borderRadius: '8px', fontWeight: 800 }}
           onClick={handleBook}
         >
-          Book {v.name} 💳
+          Book via WhatsApp
         </button>
       </div>
     </article>
@@ -318,10 +318,10 @@ export default function Home() {
                     isNavbarBooking: true
                   })}
                 >
-                  Book Cab
+                  <FaWhatsapp size={14} /> Book via WhatsApp
                 </button>
-                <a className="hero-card-btn hero-btn-whatsapp" href={whatsappBooking('Hi! I\'d like to enquire about a cab or tour package from Tirupati. Could you please share availability and pricing?')} target="_blank" rel="noreferrer">
-                  <FaWhatsapp size={14} /> Enquiry on WhatsApp
+                <a className="hero-card-btn hero-btn-whatsapp" href={`tel:${phone}`}>
+                  <FaPhone size={13} /> Call Us
                 </a>
                 <Link className="hero-card-btn hero-btn-packages" to="/tours">
                   Explore Packages <FaChevronRight size={11} />

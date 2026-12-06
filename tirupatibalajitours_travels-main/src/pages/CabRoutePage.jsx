@@ -218,15 +218,13 @@ function DetailedRouteContent({ content, route }) {
                         className="tour-btn-book"
                         onClick={() => setPayCar({ name: car.name, price: car.price, title: route.title, prices: allComputedPrices })}
                       >
-                        Book ₹500 Token 💳
+                        <MessageCircle size={15}/> Book via WhatsApp
                       </button>
                       <a 
-                        href={`https://wa.me/918688624758?text=${encodeURIComponent(waMessage)}`}
-                        target="_blank" 
-                        rel="noopener noreferrer" 
+                        href={`tel:${phone}`}
                         className="tour-btn-wa"
                       >
-                        <MessageCircle size={15}/> WhatsApp
+                        <Phone size={15}/> Call Us
                       </a>
                     </div>
                   </div>
@@ -300,13 +298,11 @@ function DetailedRouteContent({ content, route }) {
                   </div>
                   <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
                     <a 
-                      href={whatsappBooking(`Hi, I would like to enquire about the package: ${title}.`)} 
-                      target="_blank" 
-                      rel="noreferrer"
+                      href={`tel:${phone}`}
                       className="package-btn secondary"
                       style={{ padding: '7px 10px', fontSize: '0.8rem', background: '#f1f5f9', color: '#0284c7', borderRadius: 8, textDecoration: 'none', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                     >
-                      <MessageCircle size={14} /> WhatsApp
+                      <Phone size={14} /> Call Us
                     </a>
                     <button
                       type="button"
@@ -314,7 +310,7 @@ function DetailedRouteContent({ content, route }) {
                       style={{ background: 'linear-gradient(135deg, #0284c7, #0369a1)', borderColor: '#0284c7', padding: '7px 12px', fontSize: '0.8rem', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '4px', borderRadius: 8, cursor: 'pointer' }}
                       onClick={() => setPayCar({ name: `${title} (${duration})`, price, title: 'Recommended Circuit' })}
                     >
-                      Book 💳
+                      <MessageCircle size={14} /> Book via WhatsApp
                     </button>
                   </div>
                 </div>
@@ -515,25 +511,17 @@ export default function CabRoutePage({ route: routeProp }) {
           </div>
 
           <div className="cab-route-actions" style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-            <a className="button hero-call-btn" href={`tel:${phone}`}>
-              <Phone size={16} /> Call {phone}
-            </a>
-            <a 
-              className="button secondary hero-wa-btn" 
-              href={whatsappBooking(`Hi, I would like to book ${route.title}. Please share availability and current fare.`)} 
-              target="_blank" 
-              rel="noreferrer"
-            >
-              <MessageCircle size={16} /> WhatsApp
-            </a>
             <button
               type="button"
               className="button"
-              style={{ background: 'linear-gradient(135deg, #0284c7, #0369a1)', borderColor: '#0284c7', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
+              style={{ background: 'linear-gradient(135deg, #25D366, #128C7E)', borderColor: '#25D366', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
               onClick={() => setShowHeroPayModal(true)}
             >
-              <CreditCard size={16} /> Book 💳
+              <MessageCircle size={16} /> Book via WhatsApp
             </button>
+            <a className="button hero-call-btn" href={`tel:${phone}`}>
+              <Phone size={16} /> Call Us
+            </a>
           </div>
         </div>
 
@@ -592,15 +580,15 @@ export default function CabRoutePage({ route: routeProp }) {
 
         <div className="cab-route-actions cta-actions">
           <a className="button hero-call-btn" href={`tel:${phone}`}>
-            <Phone size={16} /> Call Now: {phone}
+            <Phone size={16} /> Call Us: {phone}
           </a>
           <a 
             className="button secondary hero-wa-btn" 
-            href={whatsappBooking(`Hi, I would like to enquire about booking ${route.title}.`)} 
+            href={whatsappBooking(`Hi, I would like to book ${route.title}.`)} 
             target="_blank" 
             rel="noreferrer"
           >
-            <MessageCircle size={16} /> WhatsApp Inquiry
+            <MessageCircle size={16} /> Book via WhatsApp
           </a>
         </div>
       </section>

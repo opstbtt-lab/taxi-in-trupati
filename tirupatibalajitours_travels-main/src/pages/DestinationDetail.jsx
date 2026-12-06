@@ -194,18 +194,16 @@ export default function DestinationDetail() {
             </div>
 
             <div className="dest-hero-actions">
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-hero-whatsapp">
-                <MessageCircle size={18} /> Book via WhatsApp
-              </a>
               <button 
                 type="button"
-                className="btn-hero-pay"
+                className="btn-hero-whatsapp"
+                style={{ border: 'none', cursor: 'pointer' }}
                 onClick={() => handleBookDestination(`${destName} Tour`, destPrice)}
               >
-                <CreditCard size={18} /> Book ₹1,000 Advance 💳
+                <MessageCircle size={18} /> Book via WhatsApp
               </button>
               <a href={`tel:${phone}`} className="btn-hero-call">
-                <Phone size={16} /> Call Driver/Manager
+                <Phone size={16} /> Call Us
               </a>
             </div>
           </motion.div>
@@ -295,15 +293,13 @@ export default function DestinationDetail() {
                         className="tour-btn-book"
                         onClick={() => handleBookDestination(`${destName} (${vehicle})`, price, vehicle)}
                       >
-                        Book ₹1,000 Token 💳
+                        <MessageCircle size={15}/> Book via WhatsApp
                       </button>
                       <a 
-                        href={`${whatsapp}?text=${encodeURIComponent(waMessage)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={`tel:${phone}`}
                         className="tour-btn-wa"
                       >
-                        <MessageCircle size={15}/> WhatsApp
+                        <Phone size={15}/> Call Us
                       </a>
                     </div>
                   </div>
@@ -387,18 +383,16 @@ export default function DestinationDetail() {
               </div>
 
               <div className="sidebar-actions">
-                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="sidebar-wa-btn">
-                  <MessageCircle size={18} /> Book on WhatsApp
-                </a>
                 <button 
                   type="button" 
-                  className="sidebar-pay-btn"
+                  className="sidebar-wa-btn"
+                  style={{ border: 'none', cursor: 'pointer', width: '100%' }}
                   onClick={() => handleBookDestination(`${destName} Tour`, destPrice)}
                 >
-                  <CreditCard size={18} /> Book ₹1,000 Advance Token 💳
+                  <MessageCircle size={18} /> Book via WhatsApp
                 </button>
                 <a href={`tel:${phone}`} className="sidebar-call-btn">
-                  <Phone size={16} /> Call Driver/Manager: {phone}
+                  <Phone size={16} /> Call Us: {phone}
                 </a>
               </div>
             </div>

@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { ArrowLeft, Check, Clock3, Fuel, Luggage, ShieldCheck, Users, Wind, CreditCard, MessageCircle, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, Check, Clock3, Fuel, Luggage, ShieldCheck, Users, Wind, CreditCard, MessageCircle, CheckCircle2, Phone } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import Page from './PageTemplate';
-import { whatsapp } from '../data/siteData';
+import { whatsapp, phone } from '../data/siteData';
 import { fleet } from '../data/fleetData';
 import { useData } from '../context/DataContext';
 import EasebuzzModal from '../components/EasebuzzModal';
@@ -136,11 +136,9 @@ export default function VehicleDetails() {
               <a 
                 className="button" 
                 style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem' }} 
-                href={`${whatsapp}?text=${encodeURIComponent(message)}`} 
-                target="_blank" 
-                rel="noreferrer"
+                href={`tel:${phone}`}
               >
-                <MessageCircle size={16} /> Rent on WhatsApp
+                <Phone size={16} /> Call Us
               </a>
               <button 
                 type="button" 
@@ -157,7 +155,7 @@ export default function VehicleDetails() {
                   setShowPayModal(true);
                 }}
               >
-                <CreditCard size={16} /> Book 💳
+                <MessageCircle size={16} /> Book via WhatsApp
               </button>
             </div>
           </div>
@@ -173,7 +171,7 @@ export default function VehicleDetails() {
             <li><CheckCircle2 size={16} color="#16a34a" /> Professional driver included</li>
             <li><CheckCircle2 size={16} color="#16a34a" /> Clean and maintained AC vehicle</li>
             <li><CheckCircle2 size={16} color="#16a34a" /> Local, temple and outstation travel</li>
-            <li><CheckCircle2 size={16} color="#16a34a" /> Instant ₹1,000 advance token booking</li>
+            <li><CheckCircle2 size={16} color="#16a34a" /> Instant WhatsApp booking confirmation</li>
           </ul>
         </div>
       </section>

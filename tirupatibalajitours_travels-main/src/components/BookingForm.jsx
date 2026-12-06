@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { CalendarDays, MapPin, Route, MessageCircle, CreditCard, Car, Sparkles, Check, ChevronDown, ArrowRightLeft } from 'lucide-react';
-import { whatsappBooking } from '../data/siteData';
+import { CalendarDays, MapPin, Route, MessageCircle, CreditCard, Car, Sparkles, Check, ChevronDown, ArrowRightLeft, Phone } from 'lucide-react';
+import { whatsappBooking, phone } from '../data/siteData';
 import { packageDetails } from '../data/packageDetails';
 import { cabRoutes } from '../data/cabRoutes';
 import { getVehicleInfo } from '../data/packageData';
@@ -408,14 +408,13 @@ Please confirm availability and share the final quote. Thank you!`;
               <button className="button wa-booking-btn" type="submit" style={{ flex: 1 }}>
                 <MessageCircle size={16} /> Book via WhatsApp
               </button>
-              <button 
+              <a 
                 className="button pay-booking-btn" 
-                type="button" 
-                onClick={() => setIsPayModalOpen(true)}
-                style={{ flex: 1, background: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)', color: '#fff', boxShadow: '0 4px 14px rgba(2, 132, 199, 0.3)' }}
+                href={`tel:${phone}`}
+                style={{ flex: 1, background: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)', color: '#fff', boxShadow: '0 4px 14px rgba(2, 132, 199, 0.3)', textDecoration: 'none', justifyContent: 'center' }}
               >
-                <Car size={16} /> Instant Booking
-              </button>
+                <Phone size={16} /> Call Us
+              </a>
             </div>
           </div>
         </form>

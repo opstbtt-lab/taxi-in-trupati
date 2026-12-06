@@ -271,12 +271,10 @@ export default function Tours() {
                   {/* ACTION BUTTONS */}
                   <div className="tour-card-actions compact-actions">
                     <a
-                      href={`${whatsapp}?text=${encodeURIComponent(`Hello! I want to book ${title} (${duration}) starting from ${price}. Please share availability.`)}`}
-                      target="_blank"
-                      rel="noreferrer"
+                      href={`tel:${phone}`}
                       className="tour-book-btn wa-btn"
                     >
-                      <MessageCircle size={14} /> WhatsApp
+                      <Phone size={14} /> Call Us
                     </a>
                     <button
                       type="button"
@@ -298,7 +296,7 @@ export default function Tours() {
                         });
                       }}
                     >
-                      <Car size={14} /> Book Tour
+                      <MessageCircle size={14} /> Book via WhatsApp
                     </button>
                   </div>
                 </div>

@@ -91,7 +91,7 @@ export default function Cabs() {
                     style={{ flex: 1, padding: '0.55rem 0.4rem', fontSize: '0.82rem', background: 'linear-gradient(135deg, #0284c7, #0369a1)', borderColor: '#0284c7', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', cursor: 'pointer' }}
                     onClick={() => setPayService({ title: t, price: p, type: 'service' })}
                   >
-                    Book now 💳
+                    Book via WhatsApp
                   </button>
                 </div>
               </article>

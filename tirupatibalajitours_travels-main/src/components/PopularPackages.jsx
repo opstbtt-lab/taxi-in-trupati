@@ -6,6 +6,7 @@ import { packageItineraries } from '../data/packageItineraries';
 import { packageDetails } from '../data/packageDetails';
 import { packagesData, getVehicleInfo } from '../data/packageData';
 import { useData } from '../context/DataContext';
+import { phone } from '../data/siteData';
 import EasebuzzModal from './EasebuzzModal';
 import './PopularPackages.css';
 
@@ -177,7 +178,7 @@ export default function PopularPackages() {
                       className="popular-btn-pay"
                       onClick={() => handleBookPackage(name, startingPrice)}
                     >
-                      <span>Book 💳</span>
+                      <span>Book via WhatsApp</span>
                     </button>
                     <button 
                       type="button" 
@@ -295,15 +296,13 @@ export default function PopularPackages() {
                         setSelectedDetailPkg(null); 
                       }}
                     >
-                      Book ₹1,000 Advance 💳
+                      <MessageCircle size={15}/> Book via WhatsApp
                     </button>
                     <a 
                       className="compact-wa-btn" 
-                      href={whatsapp(name)} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
+                      href={`tel:${phone}`}
                     >
-                      <MessageCircle size={15}/> WhatsApp Inquiry
+                      <Phone size={15}/> Call Us
                     </a>
                     <Link
                       className="compact-read-more"

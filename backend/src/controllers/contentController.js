@@ -1,9 +1,9 @@
-import { sql } from '../config/db.js';
+import { pool } from '../config/db.js';
 
 // --- FLEETS ---
 export const getFleets = async (req, res) => {
   try {
-    const rows = await sql`SELECT * FROM fleets ORDER BY created_at ASC;`;
+    const [rows] = await pool.query('SELECT * FROM fleets ORDER BY created_at ASC');
     res.json({ success: true, count: rows.length, data: rows });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
@@ -14,19 +14,23 @@ export const createFleet = async (req, res) => {
   try {
     const v = req.body;
     const id = v.id || `vehicle-${Date.now()}`;
-    const result = await sql`
-      INSERT INTO fleets (
+    await pool.execute(
+      `INSERT INTO fleets (
         id, name, category, seats, bags, image, local, local_long,
-        local_km_short, local_km_long, extra_hr, outstation, minimum, fuel, features, "use", slug
-      ) VALUES (
-        ${id}, ${v.name}, ${v.category}, ${v.seats}, ${v.bags}, ${v.image},
-        ${v.local}, ${v.localLong || v.local_long}, ${v.localKmShort || v.local_km_short || '80 km'},
-        ${v.localKmLong || v.local_km_long || '150 km'}, ${v.extraHr || v.extra_hr}, ${v.outstation},
-        ${v.minimum}, ${v.fuel}, ${JSON.stringify(v.features || [])}, ${v.use}, ${v.slug || ''}
-      )
-      RETURNING *;
-    `;
-    res.status(201).json({ success: true, data: result[0] });
+        local_km_short, local_km_long, extra_hr, outstation, minimum, fuel, features, \`use\`, slug
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        id, v.name, v.category ?? null, v.seats ?? null, v.bags ?? null, v.image ?? null,
+        v.local ?? null, v.localLong || v.local_long || null,
+        v.localKmShort || v.local_km_short || '80 km',
+        v.localKmLong || v.local_km_long || '150 km',
+        v.extraHr || v.extra_hr || null, v.outstation ?? null,
+        v.minimum ?? null, v.fuel ?? null, JSON.stringify(v.features || []),
+        v.use ?? null, v.slug || ''
+      ]
+    );
+    const [rows] = await pool.execute('SELECT * FROM fleets WHERE id = ?', [id]);
+    res.status(201).json({ success: true, data: rows[0] });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -36,26 +40,33 @@ export const updateFleet = async (req, res) => {
   try {
     const { id } = req.params;
     const v = req.body;
-    const result = await sql`
-      UPDATE fleets SET
-        name = COALESCE(${v.name}, name),
-        category = COALESCE(${v.category}, category),
-        seats = COALESCE(${v.seats}, seats),
-        bags = COALESCE(${v.bags}, bags),
-        image = COALESCE(${v.image}, image),
-        local = COALESCE(${v.local}, local),
-        local_long = COALESCE(${v.localLong || v.local_long}, local_long),
-        extra_hr = COALESCE(${v.extraHr || v.extra_hr}, extra_hr),
-        outstation = COALESCE(${v.outstation}, outstation),
-        minimum = COALESCE(${v.minimum}, minimum),
-        fuel = COALESCE(${v.fuel}, fuel),
-        features = COALESCE(${JSON.stringify(v.features)}, features),
-        "use" = COALESCE(${v.use}, "use"),
+    await pool.execute(
+      `UPDATE fleets SET
+        name = COALESCE(?, name),
+        category = COALESCE(?, category),
+        seats = COALESCE(?, seats),
+        bags = COALESCE(?, bags),
+        image = COALESCE(?, image),
+        local = COALESCE(?, local),
+        local_long = COALESCE(?, local_long),
+        extra_hr = COALESCE(?, extra_hr),
+        outstation = COALESCE(?, outstation),
+        minimum = COALESCE(?, minimum),
+        fuel = COALESCE(?, fuel),
+        features = COALESCE(?, features),
+        \`use\` = COALESCE(?, \`use\`),
         updated_at = CURRENT_TIMESTAMP
-      WHERE id = ${id}
-      RETURNING *;
-    `;
-    res.json({ success: true, data: result[0] });
+      WHERE id = ?`,
+      [
+        v.name ?? null, v.category ?? null, v.seats ?? null, v.bags ?? null, v.image ?? null,
+        v.local ?? null, v.localLong ?? v.local_long ?? null, v.extraHr ?? v.extra_hr ?? null,
+        v.outstation ?? null, v.minimum ?? null, v.fuel ?? null,
+        v.features !== undefined ? JSON.stringify(v.features) : null,
+        v.use ?? null, id
+      ]
+    );
+    const [rows] = await pool.execute('SELECT * FROM fleets WHERE id = ?', [id]);
+    res.json({ success: true, data: rows[0] });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -64,7 +75,7 @@ export const updateFleet = async (req, res) => {
 export const deleteFleet = async (req, res) => {
   try {
     const { id } = req.params;
-    await sql`DELETE FROM fleets WHERE id = ${id};`;
+    await pool.execute('DELETE FROM fleets WHERE id = ?', [id]);
     res.json({ success: true, message: 'Vehicle deleted' });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
@@ -74,7 +85,7 @@ export const deleteFleet = async (req, res) => {
 // --- TOURS ---
 export const getTours = async (req, res) => {
   try {
-    const rows = await sql`SELECT * FROM tours ORDER BY id ASC;`;
+    const [rows] = await pool.query('SELECT * FROM tours ORDER BY id ASC');
     res.json({ success: true, count: rows.length, data: rows });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
@@ -84,19 +95,19 @@ export const getTours = async (req, res) => {
 export const createTour = async (req, res) => {
   try {
     const t = req.body;
-    const result = await sql`
-      INSERT INTO tours (title, duration, route, price, image, prices)
-      VALUES (
-        ${t.title || t[0]},
-        ${t.duration || t[1]},
-        ${t.route || t[2]},
-        ${t.price || t[3]},
-        ${t.image || t[4]},
-        ${JSON.stringify(t.prices || [])}
-      )
-      RETURNING *;
-    `;
-    res.status(201).json({ success: true, data: result[0] });
+    const [result] = await pool.execute(
+      'INSERT INTO tours (title, duration, route, price, image, prices) VALUES (?, ?, ?, ?, ?, ?)',
+      [
+        t.title || t[0],
+        t.duration || t[1] || null,
+        t.route || t[2] || null,
+        t.price || t[3] || null,
+        t.image || t[4] || null,
+        JSON.stringify(t.prices || [])
+      ]
+    );
+    const [rows] = await pool.execute('SELECT * FROM tours WHERE id = ?', [result.insertId]);
+    res.status(201).json({ success: true, data: rows[0] });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -106,19 +117,28 @@ export const updateTour = async (req, res) => {
   try {
     const { id } = req.params;
     const t = req.body;
-    const result = await sql`
-      UPDATE tours SET
-        title = COALESCE(${t.title || t[0]}, title),
-        duration = COALESCE(${t.duration || t[1]}, duration),
-        route = COALESCE(${t.route || t[2]}, route),
-        price = COALESCE(${t.price || t[3]}, price),
-        image = COALESCE(${t.image || t[4]}, image),
-        prices = CASE WHEN ${t.prices !== undefined} THEN ${JSON.stringify(t.prices || [])}::jsonb ELSE prices END,
+    await pool.execute(
+      `UPDATE tours SET
+        title = COALESCE(?, title),
+        duration = COALESCE(?, duration),
+        route = COALESCE(?, route),
+        price = COALESCE(?, price),
+        image = COALESCE(?, image),
+        prices = COALESCE(?, prices),
         updated_at = CURRENT_TIMESTAMP
-      WHERE id = ${id}
-      RETURNING *;
-    `;
-    res.json({ success: true, data: result[0] });
+      WHERE id = ?`,
+      [
+        t.title ?? t[0] ?? null,
+        t.duration ?? t[1] ?? null,
+        t.route ?? t[2] ?? null,
+        t.price ?? t[3] ?? null,
+        t.image ?? t[4] ?? null,
+        t.prices !== undefined ? JSON.stringify(t.prices || []) : null,
+        id
+      ]
+    );
+    const [rows] = await pool.execute('SELECT * FROM tours WHERE id = ?', [id]);
+    res.json({ success: true, data: rows[0] });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -127,7 +147,7 @@ export const updateTour = async (req, res) => {
 export const deleteTour = async (req, res) => {
   try {
     const { id } = req.params;
-    await sql`DELETE FROM tours WHERE id = ${id};`;
+    await pool.execute('DELETE FROM tours WHERE id = ?', [id]);
     res.json({ success: true, message: 'Tour deleted' });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
@@ -137,7 +157,7 @@ export const deleteTour = async (req, res) => {
 // --- DESTINATIONS ---
 export const getDestinations = async (req, res) => {
   try {
-    const rows = await sql`SELECT * FROM destinations ORDER BY created_at ASC;`;
+    const [rows] = await pool.query('SELECT * FROM destinations ORDER BY created_at ASC');
     res.json({ success: true, count: rows.length, data: rows });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
@@ -148,18 +168,19 @@ export const createDestination = async (req, res) => {
   try {
     const d = req.body;
     const slug = d.slug || d[0] || d.name?.toLowerCase().replace(/\s+/g, '-');
-    const result = await sql`
-      INSERT INTO destinations (slug, name, "desc", image, price)
-      VALUES (${slug}, ${d.name || d[1]}, ${d.desc || d[2]}, ${d.image || d[3]}, ${d.price || d[4]})
-      ON CONFLICT (slug) DO UPDATE SET
-        name = EXCLUDED.name,
-        "desc" = EXCLUDED."desc",
-        image = EXCLUDED.image,
-        price = EXCLUDED.price,
-        updated_at = CURRENT_TIMESTAMP
-      RETURNING *;
-    `;
-    res.status(201).json({ success: true, data: result[0] });
+    await pool.execute(
+      `INSERT INTO destinations (slug, name, \`desc\`, image, price)
+       VALUES (?, ?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE
+         name = VALUES(name),
+         \`desc\` = VALUES(\`desc\`),
+         image = VALUES(image),
+         price = VALUES(price),
+         updated_at = CURRENT_TIMESTAMP`,
+      [slug, d.name || d[1], d.desc || d[2] || null, d.image || d[3] || null, d.price || d[4] || null]
+    );
+    const [rows] = await pool.execute('SELECT * FROM destinations WHERE slug = ?', [slug]);
+    res.status(201).json({ success: true, data: rows[0] });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -169,17 +190,18 @@ export const updateDestination = async (req, res) => {
   try {
     const { slug } = req.params;
     const d = req.body;
-    const result = await sql`
-      UPDATE destinations SET
-        name = COALESCE(${d.name || d[1]}, name),
-        "desc" = COALESCE(${d.desc || d[2]}, "desc"),
-        image = COALESCE(${d.image || d[3]}, image),
-        price = COALESCE(${d.price || d[4]}, price),
+    await pool.execute(
+      `UPDATE destinations SET
+        name = COALESCE(?, name),
+        \`desc\` = COALESCE(?, \`desc\`),
+        image = COALESCE(?, image),
+        price = COALESCE(?, price),
         updated_at = CURRENT_TIMESTAMP
-      WHERE slug = ${slug}
-      RETURNING *;
-    `;
-    res.json({ success: true, data: result[0] });
+      WHERE slug = ?`,
+      [d.name ?? d[1] ?? null, d.desc ?? d[2] ?? null, d.image ?? d[3] ?? null, d.price ?? d[4] ?? null, slug]
+    );
+    const [rows] = await pool.execute('SELECT * FROM destinations WHERE slug = ?', [slug]);
+    res.json({ success: true, data: rows[0] });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -188,7 +210,7 @@ export const updateDestination = async (req, res) => {
 export const deleteDestination = async (req, res) => {
   try {
     const { slug } = req.params;
-    await sql`DELETE FROM destinations WHERE slug = ${slug};`;
+    await pool.execute('DELETE FROM destinations WHERE slug = ?', [slug]);
     res.json({ success: true, message: 'Destination deleted' });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
@@ -198,7 +220,7 @@ export const deleteDestination = async (req, res) => {
 // --- BLOGS ---
 export const getBlogs = async (req, res) => {
   try {
-    const rows = await sql`SELECT * FROM blogs ORDER BY created_at DESC;`;
+    const [rows] = await pool.query('SELECT * FROM blogs ORDER BY created_at DESC');
     res.json({ success: true, count: rows.length, data: rows });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
@@ -210,20 +232,21 @@ export const createBlog = async (req, res) => {
     const b = req.body;
     const id = b.id || `blog-${Date.now()}`;
     const slug = b.slug || b.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    const result = await sql`
-      INSERT INTO blogs (
+    await pool.execute(
+      `INSERT INTO blogs (
         id, slug, title, category, author, date, read_time,
         image, snippet, full_content, highlights, quick_facts, tags, views, featured
-      ) VALUES (
-        ${id}, ${slug}, ${b.title}, ${b.category || 'Pilgrimage'},
-        ${b.author || 'Balaji Travels'}, ${b.date || '2026'}, ${b.readTime || '5 MIN READ'},
-        ${b.image}, ${b.snippet}, ${JSON.stringify(b.fullContent || {})},
-        ${JSON.stringify(b.highlights || [])}, ${JSON.stringify(b.quickFacts || {})},
-        ${JSON.stringify(b.tags || [])}, ${b.views || '1,000+'}, ${b.featured || false}
-      )
-      RETURNING *;
-    `;
-    res.status(201).json({ success: true, data: result[0] });
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        id, slug, b.title, b.category || 'Pilgrimage',
+        b.author || 'Balaji Travels', b.date || '2026', b.readTime || '5 MIN READ',
+        b.image ?? null, b.snippet ?? null, JSON.stringify(b.fullContent || {}),
+        JSON.stringify(b.highlights || []), JSON.stringify(b.quickFacts || {}),
+        JSON.stringify(b.tags || []), b.views || '1,000+', b.featured ? 1 : 0
+      ]
+    );
+    const [rows] = await pool.execute('SELECT * FROM blogs WHERE id = ?', [id]);
+    res.status(201).json({ success: true, data: rows[0] });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -233,18 +256,19 @@ export const updateBlog = async (req, res) => {
   try {
     const { id } = req.params;
     const b = req.body;
-    const result = await sql`
-      UPDATE blogs SET
-        title = COALESCE(${b.title}, title),
-        slug = COALESCE(${b.slug}, slug),
-        category = COALESCE(${b.category}, category),
-        image = COALESCE(${b.image}, image),
-        snippet = COALESCE(${b.snippet}, snippet),
+    await pool.execute(
+      `UPDATE blogs SET
+        title = COALESCE(?, title),
+        slug = COALESCE(?, slug),
+        category = COALESCE(?, category),
+        image = COALESCE(?, image),
+        snippet = COALESCE(?, snippet),
         updated_at = CURRENT_TIMESTAMP
-      WHERE id = ${id} OR slug = ${id}
-      RETURNING *;
-    `;
-    res.json({ success: true, data: result[0] });
+      WHERE id = ? OR slug = ?`,
+      [b.title ?? null, b.slug ?? null, b.category ?? null, b.image ?? null, b.snippet ?? null, id, id]
+    );
+    const [rows] = await pool.execute('SELECT * FROM blogs WHERE id = ? OR slug = ? LIMIT 1', [id, id]);
+    res.json({ success: true, data: rows[0] });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -253,7 +277,7 @@ export const updateBlog = async (req, res) => {
 export const deleteBlog = async (req, res) => {
   try {
     const { id } = req.params;
-    await sql`DELETE FROM blogs WHERE id = ${id} OR slug = ${id};`;
+    await pool.execute('DELETE FROM blogs WHERE id = ? OR slug = ?', [id, id]);
     res.json({ success: true, message: 'Blog post deleted' });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
@@ -263,7 +287,7 @@ export const deleteBlog = async (req, res) => {
 // --- CAB ROUTES & SERVICE PAGES READ APIs ---
 export const getCabRoutes = async (req, res) => {
   try {
-    const rows = await sql`SELECT * FROM cab_routes ORDER BY created_at ASC;`;
+    const [rows] = await pool.query('SELECT * FROM cab_routes ORDER BY created_at ASC');
     res.json({ success: true, count: rows.length, data: rows });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
@@ -272,7 +296,7 @@ export const getCabRoutes = async (req, res) => {
 
 export const getServicePages = async (req, res) => {
   try {
-    const rows = await sql`SELECT * FROM service_pages ORDER BY created_at ASC;`;
+    const [rows] = await pool.query('SELECT * FROM service_pages ORDER BY created_at ASC');
     res.json({ success: true, count: rows.length, data: rows });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });

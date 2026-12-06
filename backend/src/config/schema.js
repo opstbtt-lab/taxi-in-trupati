@@ -1,39 +1,35 @@
-import { sql } from '../config/db.js';
+import { pool } from '../config/db.js';
 
 export const initializeDatabase = async () => {
-  if (!sql) {
-    console.warn('⚠️ Skipping DB table initialization: DATABASE_URL is not configured.');
+  if (!pool) {
+    console.warn('⚠️ Skipping DB table initialization: MySQL is not configured.');
     return;
   }
 
   try {
     // 1. Queries / Contact submissions table
-    await sql`
+    await pool.query(`
       CREATE TABLE IF NOT EXISTS queries (
         id VARCHAR(100) PRIMARY KEY,
         name VARCHAR(255) NOT NULL,
         phone VARCHAR(50) NOT NULL,
         email VARCHAR(255),
-        "from" TEXT,
-        "to" TEXT,
+        \`from\` TEXT,
+        \`to\` TEXT,
         date VARCHAR(50),
         trip VARCHAR(100),
         vehicle VARCHAR(100),
         passengers VARCHAR(50),
         message TEXT,
         status VARCHAR(50) DEFAULT 'Pending',
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-      );
-    `;
-
-    // Ensure email & message columns exist if the table was created previously without them
-    await sql`ALTER TABLE queries ADD COLUMN IF NOT EXISTS email VARCHAR(255);`;
-    await sql`ALTER TABLE queries ADD COLUMN IF NOT EXISTS message TEXT;`;
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
 
     // 2. Bookings table
-    await sql`
+    await pool.query(`
       CREATE TABLE IF NOT EXISTS bookings (
-        id SERIAL PRIMARY KEY,
+        id INT AUTO_INCREMENT PRIMARY KEY,
         customer_name VARCHAR(255) NOT NULL,
         customer_email VARCHAR(255),
         customer_phone VARCHAR(50) NOT NULL,
@@ -42,15 +38,15 @@ export const initializeDatabase = async () => {
         travel_date DATE,
         pickup_location TEXT,
         passengers INT DEFAULT 1,
-        total_amount NUMERIC(10, 2),
+        total_amount DECIMAL(10, 2),
         payment_status VARCHAR(50) DEFAULT 'unpaid',
         payment_txnid VARCHAR(255),
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-      );
-    `;
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
 
     // 3. Fleets table
-    await sql`
+    await pool.query(`
       CREATE TABLE IF NOT EXISTS fleets (
         id VARCHAR(100) PRIMARY KEY,
         name VARCHAR(255) NOT NULL,
@@ -66,44 +62,44 @@ export const initializeDatabase = async () => {
         outstation VARCHAR(50),
         minimum VARCHAR(50),
         fuel VARCHAR(50),
-        features JSONB,
-        use TEXT,
+        features JSON,
+        \`use\` TEXT,
         slug VARCHAR(255),
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-      );
-    `;
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
 
     // 4. Tours table
-    await sql`
+    await pool.query(`
       CREATE TABLE IF NOT EXISTS tours (
-        id SERIAL PRIMARY KEY,
+        id INT AUTO_INCREMENT PRIMARY KEY,
         title VARCHAR(255) NOT NULL,
         duration VARCHAR(100),
         route TEXT,
         price VARCHAR(100),
         image TEXT,
-        prices JSONB DEFAULT '[]'::jsonb,
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-      );
-    `;
+        prices JSON,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
 
     // 5. Destinations table
-    await sql`
+    await pool.query(`
       CREATE TABLE IF NOT EXISTS destinations (
         slug VARCHAR(255) PRIMARY KEY,
         name VARCHAR(255) NOT NULL,
-        "desc" TEXT,
+        \`desc\` TEXT,
         image TEXT,
         price VARCHAR(100),
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-      );
-    `;
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
 
     // 6. Blogs table
-    await sql`
+    await pool.query(`
       CREATE TABLE IF NOT EXISTS blogs (
         id VARCHAR(255) PRIMARY KEY,
         slug VARCHAR(255) UNIQUE NOT NULL,
@@ -114,19 +110,19 @@ export const initializeDatabase = async () => {
         read_time VARCHAR(50),
         image TEXT,
         snippet TEXT,
-        full_content JSONB,
-        highlights JSONB,
-        quick_facts JSONB,
-        tags JSONB,
+        full_content JSON,
+        highlights JSON,
+        quick_facts JSON,
+        tags JSON,
         views VARCHAR(50),
-        featured BOOLEAN DEFAULT FALSE,
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-      );
-    `;
+        featured TINYINT(1) DEFAULT 0,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
 
-    // 7. Cab Routes table (for all 12 Cab Distance Pages)
-    await sql`
+    // 7. Cab Routes table
+    await pool.query(`
       CREATE TABLE IF NOT EXISTS cab_routes (
         slug VARCHAR(255) PRIMARY KEY,
         title VARCHAR(255) NOT NULL,
@@ -134,18 +130,18 @@ export const initializeDatabase = async () => {
         image TEXT,
         distance VARCHAR(100),
         time VARCHAR(100),
-        starting VARCHAR(100),
+        \`starting\` VARCHAR(100),
         route TEXT,
-        highlights JSONB,
+        highlights JSON,
         description TEXT,
-        prices JSONB,
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-      );
-    `;
+        prices JSON,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
 
-    // 8. Service Pages table (for all 13 Taxi & Package Landing Pages)
-    await sql`
+    // 8. Service Pages table
+    await pool.query(`
       CREATE TABLE IF NOT EXISTS service_pages (
         slug VARCHAR(255) PRIMARY KEY,
         title VARCHAR(255) NOT NULL,
@@ -154,25 +150,25 @@ export const initializeDatabase = async () => {
         intro TEXT,
         why_title VARCHAR(255),
         why_intro TEXT,
-        vehicles JSONB,
+        vehicles JSON,
         outstation TEXT,
-        highlights JSONB,
-        feature_details JSONB,
+        highlights JSON,
+        feature_details JSON,
         package_note TEXT,
-        steps JSONB,
-        faqs JSONB,
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-      );
-    `;
+        steps JSON,
+        faqs JSON,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
 
-    // 9. Payments table (Easebuzz transactions)
-    await sql`
+    // 9. Payments table
+    await pool.query(`
       CREATE TABLE IF NOT EXISTS payments (
-        id SERIAL PRIMARY KEY,
+        id INT AUTO_INCREMENT PRIMARY KEY,
         txnid VARCHAR(255) UNIQUE NOT NULL,
         easebuzz_id VARCHAR(255),
-        amount NUMERIC(10, 2) NOT NULL,
+        amount DECIMAL(10, 2) NOT NULL,
         firstname VARCHAR(255) NOT NULL,
         email VARCHAR(255),
         phone VARCHAR(50) NOT NULL,
@@ -181,33 +177,26 @@ export const initializeDatabase = async () => {
         status VARCHAR(50) DEFAULT 'initiated',
         payment_mode VARCHAR(100),
         error_message TEXT,
-        raw_response JSONB,
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-      );
-    `;
+        raw_response JSON,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
 
-    // 10. Admins table for persistent credentials
-    await sql`
+    // 10. Admins table
+    await pool.query(`
       CREATE TABLE IF NOT EXISTS admins (
-        id SERIAL PRIMARY KEY,
+        id INT AUTO_INCREMENT PRIMARY KEY,
         username VARCHAR(100) UNIQUE NOT NULL,
         password_hash VARCHAR(255) NOT NULL,
         role VARCHAR(50) DEFAULT 'Administrator',
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-      );
-    `;
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
 
-    // Seed default admin if table is empty (admin / admin123)
-    await sql`
-      INSERT INTO admins (username, password_hash, role)
-      VALUES ('admin', 'admin123', 'Administrator')
-      ON CONFLICT (username) DO NOTHING;
-    `;
-
-    console.log('✅ Neon DB comprehensive tables initialized successfully.');
+    console.log('✅ Database tables verified/initialized successfully (MySQL).');
   } catch (error) {
-    console.error('❌ Error initializing database schema:', error.message);
+    console.error('❌ Error initializing MySQL database tables:', error.message);
   }
 };

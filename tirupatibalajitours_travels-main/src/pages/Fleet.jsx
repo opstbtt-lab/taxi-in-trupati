@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Luggage, Wind, ShieldCheck, Clock3, Fuel, Users, MapPin, CreditCard, Check } from 'lucide-react';
+import { Luggage, Wind, ShieldCheck, Clock3, Fuel, Users, MapPin, CreditCard, Check, Phone, MessageCircle } from 'lucide-react';
 import Page from './PageTemplate';
-import { images, whatsapp } from '../data/siteData';
+import { images, whatsapp, phone } from '../data/siteData';
 import { fleetCategories } from '../data/fleetData';
 import { getVehicleInfo } from '../data/packageData';
 import StatsBanner from '../components/StatsBanner';
@@ -138,20 +138,18 @@ function FleetCardItem({ vehicle, onBook }) {
         <div className="rent-actions" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.85rem' }}>
           <a
             className="button"
-            style={{ flex: 1 }}
-            href={`${whatsapp}?text=${encodeURIComponent(waMessage)}`}
-            target="_blank"
-            rel="noreferrer"
+            style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}
+            href={`tel:${phone}`}
           >
-            Book on WhatsApp
+            <Phone size={14} /> Call Us
           </a>
           <button
             type="button"
             className="button"
-            style={{ flex: 1, background: 'linear-gradient(135deg, #0284c7, #0369a1)', borderColor: '#0284c7' }}
+            style={{ flex: 1, background: 'linear-gradient(135deg, #0284c7, #0369a1)', borderColor: '#0284c7', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}
             onClick={handleBookClick}
           >
-            Book 💳
+            <MessageCircle size={14} /> Book via WhatsApp
           </button>
         </div>
       </div>

@@ -312,13 +312,11 @@ function TaxiVehicleCard({ vehicle, onBook, pageSlug = '' }) {
 
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: 'auto', paddingTop: '0.5rem' }}>
           <a 
-            href={`${whatsapp}?text=${encodeURIComponent(waMessage)}`} 
-            target="_blank" 
-            rel="noreferrer"
+            href={`tel:${phone}`}
             className="button vehicle-book-btn"
             style={{ flex: 1, padding: '0.6rem 0.4rem', fontSize: '0.82rem' }}
           >
-            <MessageCircle size={14} /> WhatsApp
+            <Phone size={14} /> Call Us
           </a>
           <button 
             type="button"
@@ -326,7 +324,7 @@ function TaxiVehicleCard({ vehicle, onBook, pageSlug = '' }) {
             style={{ flex: 1, padding: '0.6rem 0.4rem', fontSize: '0.82rem', background: 'linear-gradient(135deg, #0284c7, #0369a1)', borderColor: '#0284c7' }}
             onClick={handleBookClick}
           >
-            <CreditCard size={14} /> Book 💳
+            <MessageCircle size={14} /> Book via WhatsApp
           </button>
         </div>
       </div>
@@ -531,16 +529,10 @@ export default function ServiceLanding({ slug: routeSlug }) {
           </div>
 
           <div className="service-actions" style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-            <a className="button hero-call-btn" href={`tel:${phone}`}>
-              <Phone size={16} /> Call {phone}
-            </a>
-            <a className="button hero-wa-btn" href={booking} target="_blank" rel="noreferrer">
-              <MessageCircle size={16} /> WhatsApp Quote
-            </a>
             <button
               type="button"
               className="button hero-pay-btn"
-              style={{ background: 'linear-gradient(135deg, #0284c7, #0369a1)', borderColor: '#0284c7', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
+              style={{ background: 'linear-gradient(135deg, #25D366, #128C7E)', borderColor: '#25D366', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
               onClick={() => setSelectedPayVehicle({ 
                 service: data.title,
                 price: '2500', 
@@ -549,8 +541,11 @@ export default function ServiceLanding({ slug: routeSlug }) {
                 category: selectedCategory || initialCategory
               })}
             >
-              <CreditCard size={16} /> Book 💳
+              <MessageCircle size={16} /> Book via WhatsApp
             </button>
+            <a className="button hero-call-btn" href={`tel:${phone}`}>
+              <Phone size={16} /> Call Us
+            </a>
           </div>
         </div>
 
@@ -667,7 +662,7 @@ export default function ServiceLanding({ slug: routeSlug }) {
               style={{ border: 'none', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
               onClick={() => setSelectedPayVehicle({ service: data.title, price: '2880', slug })}
             >
-              Book Cab <ArrowRight size={15} />
+              Book via WhatsApp <ArrowRight size={15} />
             </button>
           </div>
         </div>

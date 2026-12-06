@@ -361,10 +361,10 @@ export default function Layout() {
                 transition: 'all 0.2s ease'
               }}
             >
-              <Car size={14} /> Book Cab
+              <MessageCircle size={14} /> Book via WhatsApp
             </button>
-            <a className="nav-wa" href={whatsappChat(pageLabel)} target="_blank" rel="noreferrer">
-              <MessageCircle size={16} /> WhatsApp
+            <a className="nav-wa" href={`tel:${phone}`}>
+              <Phone size={15} /> Call Us
             </a>
             <button
               type="button"

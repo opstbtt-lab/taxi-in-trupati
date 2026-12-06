@@ -195,7 +195,7 @@ export default function Destinations() {
                         className="dest-btn-book"
                         onClick={(e) => handleBookNow(e, d)}
                       >
-                        Book Cab
+                        Book via WhatsApp
                       </button>
                     </div>
                   </div>
