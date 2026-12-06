@@ -1,7 +1,38 @@
 import { Router } from 'express';
-import { upload } from '../config/cloudinary.js';
+import multer from 'multer';
+import path from 'path';
+import fs from 'fs';
+import os from 'os';
 
 const router = Router();
+
+const uploadDir =
+  process.env.UPLOAD_DIR ||
+  path.join(os.homedir(), 'domains', 'taxi-in-tirupati.com', 'public_html', 'uploads');
+
+const publicBaseUrl = (process.env.PUBLIC_UPLOAD_URL || 'https://taxi-in-tirupati.com/uploads').replace(/\/+$/, '');
+
+fs.mkdirSync(uploadDir, { recursive: true });
+
+const storage = multer.diskStorage({
+  destination: (_req, _file, cb) => {
+    fs.mkdirSync(uploadDir, { recursive: true });
+    cb(null, uploadDir);
+  },
+  filename: (_req, file, cb) => {
+    const ext = path.extname(file.originalname || '').toLowerCase() || '.jpg';
+    const base = path
+      .basename(file.originalname || 'image', ext)
+      .replace(/[^a-zA-Z0-9_-]/g, '_')
+      .slice(0, 60);
+    cb(null, `${Date.now()}-${base}${ext}`);
+  },
+});
+
+const upload = multer({
+  storage,
+  limits: { fileSize: 10 * 1024 * 1024 },
+});
 
 /**
  * POST /api/upload
@@ -13,18 +44,16 @@ router.post('/', upload.single('image'), (req, res) => {
       return res.status(400).json({ success: false, message: 'No image file uploaded.' });
     }
 
-    // multer-storage-cloudinary provides the secure url in path / secure_url
-    const imageUrl = req.file.path || req.file.secure_url;
-    const publicId = req.file.filename || req.file.public_id;
+    const imageUrl = `${publicBaseUrl}/${req.file.filename}`;
 
     res.status(200).json({
       success: true,
-      message: 'Image uploaded successfully to Cloudinary.',
+      message: 'Image uploaded successfully to Hostinger.',
       url: imageUrl,
-      public_id: publicId,
+      public_id: req.file.filename,
     });
   } catch (error) {
-    console.error('Cloudinary upload error:', error);
+    console.error('Upload error:', error);
     res.status(500).json({ success: false, message: error.message || 'Error uploading image.' });
   }
 });
