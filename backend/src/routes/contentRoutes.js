@@ -4,7 +4,8 @@ import {
   getTours, createTour, updateTour, deleteTour,
   getDestinations, createDestination, updateDestination, deleteDestination,
   getBlogs, createBlog, updateBlog, deleteBlog,
-  getCabRoutes, getServicePages
+  getCabRoutes, getServicePages,
+  getReviews, createReview, updateReview, deleteReview
 } from '../controllers/contentController.js';
 
 const router = Router();
@@ -36,5 +37,11 @@ router.delete('/blogs/:id', deleteBlog);
 // Cab Routes & Service Pages
 router.get('/cab-routes', getCabRoutes);
 router.get('/service-pages', getServicePages);
+
+// Reviews
+router.get('/reviews', getReviews);
+router.post('/reviews', createReview);
+router.put('/reviews/:id', updateReview);
+router.delete('/reviews/:id', deleteReview);
 
 export default router;

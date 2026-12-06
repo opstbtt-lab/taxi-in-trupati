@@ -42,6 +42,7 @@ import AdminFleets from './admin/AdminFleets';
 import AdminTours from './admin/AdminTours';
 import AdminDestinations from './admin/AdminDestinations';
 import AdminBlogs from './admin/AdminBlogs';
+import AdminReviews from './admin/AdminReviews';
 import AdminQueries from './admin/AdminQueries';
 import AdminPayments from './admin/AdminPayments';
 import AdminSettings from './admin/AdminSettings';
@@ -106,6 +107,7 @@ export default function App() {
               <Route path="/admin/tours" element={<AdminTours />} />
               <Route path="/admin/destinations" element={<AdminDestinations />} />
               <Route path="/admin/blogs" element={<AdminBlogs />} />
+              <Route path="/admin/reviews" element={<AdminReviews />} />
               <Route path="/admin/queries" element={<AdminQueries />} />
               <Route path="/admin/payments" element={<AdminPayments />} />
               <Route path="/admin/settings" element={<AdminSettings />} />

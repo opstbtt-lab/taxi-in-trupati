@@ -36,7 +36,7 @@ export const packagesData = [
     name: '2 Days Arunachalam Package',
     duration: '2 Days',
     route: 'Tirupati → Tiruttani → Kanchipuram → Arunachalam → Vellore → Kanipakam → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789290980/arunachalam-2-days.png',
+    image: 'https://taxi-in-tirupati.com/uploads/67-arunachalam-2-days.png',
     slug: '2-days-arunachalam-package',
     aliases: ['tirupati-to-arunachalam-packages', 'arunachalam-2-days']
   },
@@ -44,7 +44,7 @@ export const packagesData = [
     name: '1 Day Arunachalam Package',
     duration: '1 Day',
     route: 'Tirupati → Kanipakam → Golden Temple → Arunachalam → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789290831/arunachalam-1-day.webp',
+    image: 'https://taxi-in-tirupati.com/uploads/61-arunachalam-1-day.webp',
     slug: '1-day-arunachalam-package',
     aliases: ['tirupati-to-arunachalam-taxi-service', 'arunachalam-1-day']
   },
@@ -52,7 +52,7 @@ export const packagesData = [
     name: 'Pancha Linga Tour from Tirupati',
     duration: '3 Days',
     route: 'Tirupati → Srikalahasti → Kanchipuram → Chidambaram → Srirangam → Arunachalam → Vellore → Kanipakam → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789290858/pancha-linga-tour.png',
+    image: 'https://taxi-in-tirupati.com/uploads/73-pancha-linga-tour.png',
     slug: 'pancha-linga-tour-from-tirupati',
     aliases: ['pancha-linga-tour']
   },
@@ -60,7 +60,7 @@ export const packagesData = [
     name: '4 Days Tirupati Temple Tour Package – South India Pilgrimage Tour',
     duration: '4 Days',
     route: 'Tirupati → Tirumala → Kanipakam → Vellore → Arunachalam → Kanchipuram → Tiruttani → Srikalahasti → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789290864/tirupati-4-days-temple-tour.jpg',
+    image: 'https://taxi-in-tirupati.com/uploads/79-tirupati-4-days-temple-tour.jpg',
     slug: '4-days-tirupati-temple-tour-package',
     aliases: ['south-india-pilgrimage-tour', 'tirupati-4-days-temple-tour']
   },
@@ -68,7 +68,7 @@ export const packagesData = [
     name: 'Tirupati 1 Day Taxi Package',
     duration: '1 Day',
     route: 'Tirupati → Padmavathi → Tirumala → Varahaswamy → Balaji Darshan → Kapila Theertham → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789290873/tirupati-1-day-taxi.png',
+    image: 'https://taxi-in-tirupati.com/uploads/60-tirupati-1-day-taxi.png',
     slug: 'tirupati-1-day-taxi-package',
     aliases: ['tirupati-to-tirumala-taxi-service', 'tirupati-1-day-taxi']
   },
@@ -76,7 +76,7 @@ export const packagesData = [
     name: 'Tirupati 2 Days Taxi Package',
     duration: '2 Days',
     route: 'Tirupati → Tirumala → Balaji Darshan → Kapila Theertham → ISKCON → Govindaraja → Padmavathi → Srikalahasti → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789290881/tirupati-2-days-taxi.png',
+    image: 'https://taxi-in-tirupati.com/uploads/66-tirupati-2-days-taxi.png',
     slug: 'tirupati-2-days-taxi-package',
     aliases: ['tirupati-2-days-taxi']
   },
@@ -84,7 +84,7 @@ export const packagesData = [
     name: 'Tirupati to Golden Temple Vellore Tour',
     duration: '1 Day',
     route: 'Tirupati → Srinivasa Mangapuram → Kanipakam → Golden Temple → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789290888/vellore-golden-temple.jpg',
+    image: 'https://taxi-in-tirupati.com/uploads/62-vellore-golden-temple.jpg',
     slug: 'tirupati-to-golden-temple-vellore-tour',
     aliases: ['tirupati-to-golden-temple-vellore-taxi-service', 'vellore-golden-temple']
   },
@@ -92,7 +92,7 @@ export const packagesData = [
     name: 'Tirupati to Kanipakam Temple Tour',
     duration: '1 Day',
     route: 'Tirupati → Vakula Devi → Srinivasa Mangapuram → Kanipakam → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789290895/kanipakam-tour.jpg',
+    image: 'https://taxi-in-tirupati.com/uploads/63-kanipakam-tour.jpg',
     slug: 'tirupati-to-kanipakam-temple-tour',
     aliases: ['tirupati-to-kanipakam-taxi-service', 'kanipakam-tour']
   },
@@ -100,7 +100,7 @@ export const packagesData = [
     name: 'Tirupati 5 Local Temples Tour Package',
     duration: '1 Day',
     route: 'Tirupati → Kapila Theertham → ISKCON → Govindaraja Swamy → Padmavathi → Srikalahasti → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789290903/tirupati-5-local-temples.png',
+    image: 'https://taxi-in-tirupati.com/uploads/64-tirupati-5-local-temples.png',
     slug: 'tirupati-5-local-temples-tour-package',
     aliases: ['tirupati-5-local-temples-taxi-service', 'tirupati-5-local-temples']
   },
@@ -108,7 +108,7 @@ export const packagesData = [
     name: 'Tirupati to Kanchipuram Taxi Service',
     duration: '1 Day',
     route: 'Tirupati → Tiruttani → Kanchipuram → Varadaraja Perumal Temple → Kamakshi Amman Temple → Kailasanathar Temple → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789290910/kanchipuram-taxi.png',
+    image: 'https://taxi-in-tirupati.com/uploads/65-kanchipuram-taxi.png',
     slug: 'tirupati-to-kanchipuram-taxi-service',
     aliases: ['kanchipuram-taxi']
   },
@@ -116,7 +116,7 @@ export const packagesData = [
     name: 'Tirupati to Mahabalipuram Taxi Service',
     duration: '2 Days',
     route: 'Tirupati → Kanchipuram → Kailasanathar Temple → Vaikunta Perumal Temple → Mahabalipuram Beach → Pancha Rathas → Arjuna’s Penance → Shore Temple → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789290918/mahabalipuram-taxi.png',
+    image: 'https://taxi-in-tirupati.com/uploads/68-mahabalipuram-taxi.png',
     slug: 'tirupati-to-mahabalipuram-taxi-service',
     aliases: ['mahabalipuram-taxi']
   },
@@ -124,7 +124,7 @@ export const packagesData = [
     name: 'Divine 5 Day South India Temple Tour Package',
     duration: '5 Days',
     route: 'Tirupati → Tirumala → Srinivasa Mangapuram → Kanipakam → Golden Temple (Vellore) → Arunachalam → Srirangam → Kanchipuram → Tiruttani → Tirupati → Srikalahasti → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789290925/south-india-temple-tour.png',
+    image: 'https://taxi-in-tirupati.com/uploads/81-south-india-temple-tour.png',
     slug: 'divine-5-day-south-india-temple-tour-package',
     aliases: ['south-india-temple-tour']
   },
@@ -132,7 +132,7 @@ export const packagesData = [
     name: 'Tirupati to Golden Temple Arunachalam Kanchipuram Taxi Service',
     duration: '2 Days',
     route: 'Tirupati → Kanipakam → Vellore → Arunachalam → Kanchipuram → Tiruttani → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789290933/arunachalam-golden-temple-kanchipuram.jpg',
+    image: 'https://taxi-in-tirupati.com/uploads/69-arunachalam-golden-temple-kanchipuram.jpg',
     slug: 'tirupati-to-golden-temple-arunachalam-kanchipuram-taxi-service',
     aliases: ['tirupati-to-golden-temple-arunachalam-kanchipuram-taxi-service-2']
   },
@@ -140,7 +140,7 @@ export const packagesData = [
     name: '2 Days Tirupati to Madurai Tour Package',
     duration: '2 Days',
     route: 'Tirupati → Madurai → Meenakshi Amman Temple → Madurai Sightseeing → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789290940/tirupati-madurai-2-days.png',
+    image: 'https://taxi-in-tirupati.com/uploads/70-tirupati-madurai-2-days.png',
     slug: '2-days-tirupati-to-madurai',
     aliases: ['tirupati-madurai-2-days']
   },
@@ -148,7 +148,7 @@ export const packagesData = [
     name: 'Pondicherry Tour Package',
     duration: '2 Days',
     route: 'Tirupati → Pondicherry → Promenade Beach → Rock Beach → French Colony → Paradise Beach → Auroville → Pondicherry Sightseeing → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789290948/pondicherry-tour.png',
+    image: 'https://taxi-in-tirupati.com/uploads/71-pondicherry-tour.png',
     slug: 'pondicherry-tour-packages',
     aliases: ['pondicherry-tour']
   },
@@ -156,7 +156,7 @@ export const packagesData = [
     name: '2 Days Tirupati to Srisailam Taxi Package',
     duration: '2 Days',
     route: 'Tirupati → Srisailam → Mallikarjuna Swamy Temple → Bhramaramba Devi Temple → Srisailam Dam → Akkamahadevi Caves → Paladhara Panchadhara → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789290954/tirupati-srisailam-2-days.jpg',
+    image: 'https://taxi-in-tirupati.com/uploads/72-tirupati-srisailam-2-days.jpg',
     slug: '2-days-tirupati-to-srisailam-taxi-package',
     aliases: ['tirupati-srisailam-2-days']
   },
@@ -164,7 +164,7 @@ export const packagesData = [
     name: '3 Days Tirupati to Madurai Taxi Tour Package',
     duration: '3 Days',
     route: 'Tirupati → Arunachalam → Srirangam → Madurai → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789290962/tirupati-madurai-3-days.png',
+    image: 'https://taxi-in-tirupati.com/uploads/74-tirupati-madurai-3-days.png',
     slug: 'tirupati-to-madurai-taxi',
     aliases: ['tirupati-madurai-3-days']
   },
@@ -172,7 +172,7 @@ export const packagesData = [
     name: '4 Days Tirupati to Madurai Meenakshi Temple Tour Package',
     duration: '4 Days',
     route: 'Tirupati → Arunachalam → Srirangam → Madurai → Rameswaram → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789290970/meenakshi-temple-4-days.png',
+    image: 'https://taxi-in-tirupati.com/uploads/80-meenakshi-temple-4-days.png',
     slug: '4-days-tirupati-to-madurai-meenakshi-temple-distance-tour-package',
     aliases: ['meenakshi-temple-4-days']
   },
@@ -180,7 +180,7 @@ export const packagesData = [
     name: '3 Days Tirupati Pondicherry via Kanchipuram Tour Package',
     duration: '3 Days',
     route: 'Tirupati → Tiruttani → Kanchipuram → Pondicherry → Auroville → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789291129/tirupati-pondicherry-3-days.webp',
+    image: 'https://taxi-in-tirupati.com/uploads/75-tirupati-pondicherry-3-days.webp',
     slug: '3-days-tirupati-pondicherry-tour-package',
     aliases: ['tirupati-pondicherry-3-days']
   },
@@ -188,7 +188,7 @@ export const packagesData = [
     name: '3 Days Tirupati Kanchipuram Temple Tour Package',
     duration: '3 Days',
     route: 'Tirupati → Tirumala → Tiruttani → Kanchipuram → Tirupati → Srikalahasti → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789291137/tirupati-kanchipuram-3-days.jpg',
+    image: 'https://taxi-in-tirupati.com/uploads/76-tirupati-kanchipuram-3-days.jpg',
     slug: '3-days-tirupati-kanchipuram-temple-tour-package',
     aliases: ['tirupati-kanchipuram-3-days']
   },
@@ -196,7 +196,7 @@ export const packagesData = [
     name: '3 Days Tirupati Srisailam Srikalahasti Taxi Package',
     duration: '3 Days',
     route: 'Tirupati → Srikalahasti → Srisailam → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789291143/tirupati-srisailam-srikalahasti-3-days.jpg',
+    image: 'https://taxi-in-tirupati.com/uploads/77-tirupati-srisailam-srikalahasti-3-days.jpg',
     slug: '3-days-tirupati-srisailam-srikalahasti-taxi-package',
     aliases: ['tirupati-srisailam-srikalahasti-3-days']
   },
@@ -204,7 +204,7 @@ export const packagesData = [
     name: '3 Days Tirupati Golden Temple Taxi Package',
     duration: '3 Days',
     route: 'Tirupati → Tirumala → Srinivasa Mangapuram → Kanipakam → Vellore → Tirupati → Srikalahasti → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789291152/tirupati-golden-temple-3-days.png',
+    image: 'https://taxi-in-tirupati.com/uploads/78-tirupati-golden-temple-3-days.png',
     slug: '3-days-tirupati-golden-temple-package',
     aliases: ['tirupati-golden-temple-3-days']
   },
@@ -212,7 +212,7 @@ export const packagesData = [
     name: 'Best 5 Day Tirupati Arunachalam Mahabalipuram Tour Package',
     duration: '5 Days',
     route: 'Tirupati → Tirumala → Kanipakam → Vellore → Arunachalam → Mahabalipuram → Kanchipuram → Tiruttani → Tirupati → Srikalahasti → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789291158/tirupati-arunachalam-mahabalipuram-5-days.jpg',
+    image: 'https://taxi-in-tirupati.com/uploads/82-tirupati-arunachalam-mahabalipuram-5-days.jpg',
     slug: 'tirupati-arunachalam-mahabalipuram-tour-package',
     aliases: ['tirupati-arunachalam-mahabalipuram-5-days']
   },
@@ -220,7 +220,7 @@ export const packagesData = [
     name: '7 Days Divine Tamil Nadu Temple Tour from Tirupati',
     duration: '7 Days',
     route: 'Tirupati → Vellore → Arunachalam → Srirangam → Madurai → Trivandrum → Kanyakumari → Rameswaram → Kumbakonam → Chidambaram → Kanchipuram → Tirupati',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789291165/tamil-nadu-temple-tour-7-days.png',
+    image: 'https://taxi-in-tirupati.com/uploads/83-tamil-nadu-temple-tour-7-days.png',
     slug: '7-day-divine-tamil-nadu-temple-tour-from-tirupati',
     aliases: ['tamil-nadu-temple-tour-7-days']
   },
@@ -228,7 +228,7 @@ export const packagesData = [
     name: 'Tirupati to Kandukur Taxi Package',
     duration: '1 Day',
     route: 'Tirupati → Naidupeta → Gudur → Nellore → Kavali → Kandukur',
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto/v1789290873/tirupati-1-day-taxi.png',
+    image: 'https://taxi-in-tirupati.com/uploads/60-tirupati-1-day-taxi.png',
     slug: 'kandukur',
     aliases: ['tirupati-to-kandukur-taxi-service', 'kandukur-tour']
   }

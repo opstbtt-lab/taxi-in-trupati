@@ -14,6 +14,11 @@ export function DataProvider({ children }) {
   const [tours, setTours] = useState(defaultTours);
   const [destinations, setDestinations] = useState(defaultDestinations);
   const [blogs, setBlogs] = useState(defaultBlogs);
+  const [reviews, setReviews] = useState([
+    { id: 1, name: 'Lokesh Mohan', rating: 5, date: '2 weeks ago', text: 'Praised the overall experience, driver and budget-friendly pricing.', source: 'Google review' },
+    { id: 2, name: 'Muni Chandra', rating: 5, date: '1 month ago', text: 'Highlighted the good service, communication and driver experience.', source: 'Google review' },
+    { id: 3, name: 'Gnanamma', rating: 5, date: '2 months ago', text: 'Appreciated the pricing and described the travel experience positively.', source: 'Google review' },
+  ]);
   const [queries, setQueries] = useState([]);
   const [payments, setPayments] = useState(samplePayments);
   const [selectedBooking, setSelectedBooking] = useState(null);
@@ -27,14 +32,18 @@ export function DataProvider({ children }) {
   const loadNeonData = async () => {
     try {
       const fetchOptions = { cache: 'no-store' };
-      const [fleetsRes, toursRes, destsRes, blogsRes, queriesRes, paymentsRes] = await Promise.all([
+      const [fleetsRes, toursRes, destsRes, blogsRes, queriesRes, paymentsRes, reviewsRes] = await Promise.all([
         fetch(`${API_BASE}/content/fleets`, fetchOptions).then(r => r.ok ? r.json() : null).catch(() => null),
         fetch(`${API_BASE}/content/tours`, fetchOptions).then(r => r.ok ? r.json() : null).catch(() => null),
         fetch(`${API_BASE}/content/destinations`, fetchOptions).then(r => r.ok ? r.json() : null).catch(() => null),
         fetch(`${API_BASE}/content/blogs`, fetchOptions).then(r => r.ok ? r.json() : null).catch(() => null),
         fetch(`${API_BASE}/queries`, fetchOptions).then(r => r.ok ? r.json() : null).catch(() => null),
         fetch(`${API_BASE}/payments`, fetchOptions).then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch(`${API_BASE}/content/reviews`, fetchOptions).then(r => r.ok ? r.json() : null).catch(() => null),
       ]);
+      if (reviewsRes?.success && reviewsRes.data?.length > 0) {
+        setReviews(reviewsRes.data);
+      }
 
       if (fleetsRes?.success && fleetsRes.data?.length > 0) {
         const cleanData = fleetsRes.data.filter(v => v.id !== 'vehicle-1792051956694' && (v.name || '').toLowerCase() !== 'hello sarath');
@@ -398,6 +407,50 @@ export function DataProvider({ children }) {
     return newPayment;
   };
 
+  // --- REVIEWS CRUD ---
+  const addReview = async (review) => {
+    try {
+      const res = await fetch(`${API_BASE}/content/reviews`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(review),
+      });
+      const json = await res.json();
+      if (json.success && json.data) {
+        setReviews(prev => [json.data, ...prev]);
+        return json.data;
+      }
+    } catch (err) {
+      console.error('Error adding review:', err);
+    }
+  };
+
+  const updateReview = async (id, updatedReview) => {
+    try {
+      const res = await fetch(`${API_BASE}/content/reviews/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updatedReview),
+      });
+      const json = await res.json();
+      if (json.success && json.data) {
+        setReviews(prev => prev.map(r => (r.id === id ? json.data : r)));
+        return json.data;
+      }
+    } catch (err) {
+      console.error('Error updating review:', err);
+    }
+  };
+
+  const deleteReview = async (id) => {
+    try {
+      await fetch(`${API_BASE}/content/reviews/${id}`, { method: 'DELETE' });
+      setReviews(prev => prev.filter(r => r.id !== id));
+    } catch (err) {
+      console.error('Error deleting review:', err);
+    }
+  };
+
   return (
     <DataContext.Provider
       value={{
@@ -405,6 +458,7 @@ export function DataProvider({ children }) {
         tours,
         destinations,
         blogs,
+        reviews,
         queries,
         payments,
         isLoading,
@@ -420,6 +474,9 @@ export function DataProvider({ children }) {
         addBlog,
         updateBlog,
         deleteBlog,
+        addReview,
+        updateReview,
+        deleteReview,
         addQuery,
         updateQueryStatus,
         deleteQuery,

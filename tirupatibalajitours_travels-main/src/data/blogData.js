@@ -24,7 +24,7 @@ export const blogPosts = [
     author: 'cmsarath123@gmail.com',
     views: '14,250+',
     featured: true,
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/v1790210382/tirupatibalaji/blog/Tirupati-to-Coimbatore-Distance-860x510_u1tzcv.webp',
+    image: 'https://taxi-in-tirupati.com/uploads/1-Tirupati-to-Coimbatore-Distance-860x510_u1tzcv.webp',
     tags: ['Coimbatore', 'Tirupati Cabs', 'Road Trip', 'Distance Guide', 'Taxi in Tirupati'],
     quickFacts: {
       'Total Road Distance': '495 km to 503 km (via NH44 Highway)',
@@ -88,7 +88,7 @@ export const blogPosts = [
     author: 'cmsarath123@gmail.com',
     views: '12,100+',
     featured: false,
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/v1790210391/tirupatibalaji/blog/Corporate-Cab-Services-860x510.webp',
+    image: 'https://taxi-in-tirupati.com/uploads/2-Corporate-Cab-Services-860x510.webp',
     tags: ['Corporate Cabs', 'Sri City SEZ', 'Renigunta Airport', 'IIT Tirupati', 'Business Travel'],
     quickFacts: {
       'Key Industrial Hubs': 'Sri City SEZ (Tada), EMC Electronics Park, IIT Tirupati (Yerpedu)',
@@ -152,7 +152,7 @@ export const blogPosts = [
     author: 'cmsarath123@gmail.com',
     views: '15,800+',
     featured: false,
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/v1790210399/tirupatibalaji/blog/mysore-to-tirupati-860x510.webp',
+    image: 'https://taxi-in-tirupati.com/uploads/3-mysore-to-tirupati-860x510.webp',
     tags: ['Mysore', 'Tirupati Cabs', 'Travel Guide', 'Outstation Tour', 'Pilgrimage'],
     quickFacts: {
       'Total Distance': '420 km from Mysore to Tirupati',
@@ -212,7 +212,7 @@ export const blogPosts = [
     author: 'cmsarath123@gmail.com',
     views: '9,400+',
     featured: false,
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/v1790210407/tirupatibalaji/blog/Mahabalipuram-860x510.webp',
+    image: 'https://taxi-in-tirupati.com/uploads/4-Mahabalipuram-860x510.webp',
     tags: ['Mahabalipuram', 'Kanchipuram', 'UNESCO Site', 'Beach Trip', 'Car Rental'],
     quickFacts: {
       'Road Distance': '190 km from Tirupati to Mahabalipuram',
@@ -272,7 +272,7 @@ export const blogPosts = [
     author: 'cmsarath123@gmail.com',
     views: '22,400+',
     featured: false,
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/v1790210415/tirupatibalaji/blog/Tirupati-Travel-Package-860x510.webp',
+    image: 'https://taxi-in-tirupati.com/uploads/5-Tirupati-Travel-Package-860x510.webp',
     tags: ['Best Travel Agency', 'Tirupati Travel Package', 'Taxi in Tirupati', 'Taxi Operator'],
     quickFacts: {
       'Industry Experience': '15+ Years Serving Pilgrims in Tirupati',
@@ -336,7 +336,7 @@ export const blogPosts = [
     author: 'cmsarath123@gmail.com',
     views: '19,300+',
     featured: false,
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/v1790210425/tirupatibalaji/blog/Bangalore-to-Tirupati-860x510.png',
+    image: 'https://taxi-in-tirupati.com/uploads/6-Bangalore-to-Tirupati-860x510.png',
     tags: ['Bangalore to Tirupati', 'Car Rental Package', 'Pilgrimage Drive', 'Outstation Cab'],
     quickFacts: {
       'Highway Distance': '250 km from Bangalore city center to Tirupati',
@@ -396,7 +396,7 @@ export const blogPosts = [
     author: 'cmsarath123@gmail.com',
     views: '11,700+',
     featured: false,
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/v1790210434/tirupatibalaji/blog/Thiruttani-860x510.png',
+    image: 'https://taxi-in-tirupati.com/uploads/7-Thiruttani-860x510.png',
     tags: ['Thiruttani', 'Lord Murugan', 'Arupadai Veedu', 'Temple Guide', 'Tirupati Day Trip'],
     quickFacts: {
       'Distance from Tirupati': '65 km (Approx. 1.5 Hours Drive)',
@@ -456,7 +456,7 @@ export const blogPosts = [
     author: 'cmsarath123@gmail.com',
     views: '13,500+',
     featured: false,
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/v1790210443/tirupatibalaji/blog/sri-govindaraja-swamy-temple-860x510.png',
+    image: 'https://taxi-in-tirupati.com/uploads/8-sri-govindaraja-swamy-temple-860x510.png',
     tags: ['Srinivasa Mangapuram', 'Kalyana Venkateswara', 'Tirupati Shrines', 'Local Taxi'],
     quickFacts: {
       'Location': '12 km West of Tirupati City (20 Mins Drive)',
@@ -516,7 +516,7 @@ export const blogPosts = [
     author: 'cmsarath123@gmail.com',
     views: '16,900+',
     featured: false,
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/v1790210443/tirupatibalaji/blog/sri-govindaraja-swamy-temple-860x510.png',
+    image: 'https://taxi-in-tirupati.com/uploads/8-sri-govindaraja-swamy-temple-860x510.png',
     tags: ['Govindaraja Swamy', 'City Temple', 'Tirupati Heritage', 'Ramanujacharya', 'Tirupati Cabs'],
     quickFacts: {
       'Location': 'Heart of Tirupati Town (500m from Railway Station)',
@@ -576,7 +576,7 @@ export const blogPosts = [
     author: 'cmsarath123@gmail.com',
     views: '14,800+',
     featured: false,
-    image: 'https://res.cloudinary.com/znbhjevm/image/upload/v1790210452/tirupatibalaji/blog/ooty-tourist-places-860x510.png',
+    image: 'https://taxi-in-tirupati.com/uploads/9-ooty-tourist-places-860x510.png',
     tags: ['Ooty', 'Nilgiris', 'Queen of Hill Stations', 'Travel Guide', 'Outstation Cab'],
     quickFacts: {
       'Elevation': '2,240 Meters in the Nilgiri Hills',

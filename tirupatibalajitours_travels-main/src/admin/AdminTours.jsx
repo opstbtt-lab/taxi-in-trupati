@@ -5,7 +5,7 @@ import { packageDetails } from '../data/packageDetails';
 import ImageUploadInput from './ImageUploadInput';
 import './Admin.css';
 
-const emptyTour = ['New Tour Package', '1 Day', 'Tirupati → Tirumala → Tirupati', '₹2,499', 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto,w_800/v1786733399/8d17421f-0c51-490c-9fd1-34615a6a9dbd.png'];
+const emptyTour = ['New Tour Package', '1 Day', 'Tirupati → Tirumala → Tirupati', '₹2,499', 'https://taxi-in-tirupati.com/uploads/45-8d17421f-0c51-490c-9fd1-34615a6a9dbd.png'];
 
 function getFleetFares(title, basePriceStr) {
   // If exact package exists in packageDetails dictionary, use its predefined pricing

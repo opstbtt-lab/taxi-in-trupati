@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { 
-  LayoutDashboard, Car, Compass, MapPin, FileText, 
+  LayoutDashboard, Car, Compass, MapPin, FileText, Star, 
   MessageSquare, CreditCard, Settings, LogOut, ExternalLink, ShieldCheck,
   Menu, X
 } from 'lucide-react';
@@ -31,6 +31,7 @@ export default function AdminLayout() {
     { to: '/admin/tours', label: 'Tour Packages', icon: Compass },
     { to: '/admin/destinations', label: 'Destinations', icon: MapPin },
     { to: '/admin/blogs', label: 'Blog Posts', icon: FileText },
+  { to: '/admin/reviews', label: 'Reviews', icon: Star },
     { to: '/admin/queries', label: 'Customer Queries', icon: MessageSquare },
     { to: '/admin/payments', label: 'Easebuzz Payments', icon: CreditCard },
     { to: '/admin/settings', label: 'Settings & Auth', icon: Settings }

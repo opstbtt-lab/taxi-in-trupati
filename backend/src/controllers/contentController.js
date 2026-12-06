@@ -326,3 +326,62 @@ export const getServicePages = async (req, res) => {
     res.status(500).json({ success: false, message: err.message });
   }
 };
+
+// --- REVIEWS ---
+export const getReviews = async (req, res) => {
+  try {
+    const [rows] = await pool.query('SELECT * FROM reviews ORDER BY id DESC');
+    res.json({ success: true, count: rows.length, data: rows });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+export const createReview = async (req, res) => {
+  try {
+    const { name, rating = 5, date = 'Recently', text, source = 'Google review' } = req.body;
+    if (!name || !text) {
+      return res.status(400).json({ success: false, message: 'Name and review text are required.' });
+    }
+    const [result] = await pool.execute(
+      'INSERT INTO reviews (name, rating, date, text, source) VALUES (?, ?, ?, ?, ?)',
+      [name, Number(rating) || 5, date, text, source]
+    );
+    const [rows] = await pool.execute('SELECT * FROM reviews WHERE id = ?', [result.insertId]);
+    res.status(201).json({ success: true, data: rows[0] });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+export const updateReview = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { name, rating, date, text, source } = req.body;
+    await pool.execute(
+      `UPDATE reviews SET
+        name = COALESCE(?, name),
+        rating = COALESCE(?, rating),
+        date = COALESCE(?, date),
+        text = COALESCE(?, text),
+        source = COALESCE(?, source),
+        updated_at = CURRENT_TIMESTAMP
+      WHERE id = ?`,
+      [name ?? null, rating !== undefined ? Number(rating) : null, date ?? null, text ?? null, source ?? null, id]
+    );
+    const [rows] = await pool.execute('SELECT * FROM reviews WHERE id = ?', [id]);
+    res.json({ success: true, data: rows[0] });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+export const deleteReview = async (req, res) => {
+  try {
+    const { id } = req.params;
+    await pool.execute('DELETE FROM reviews WHERE id = ?', [id]);
+    res.json({ success: true, message: 'Review deleted' });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};

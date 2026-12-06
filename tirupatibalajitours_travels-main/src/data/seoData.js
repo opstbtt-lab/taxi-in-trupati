@@ -1,15 +1,17 @@
 export const defaultSEO = {
   siteName: 'Taxi in Tirupati',
   domain: 'https://taxi-in-tirupati.com',
-  defaultImage: 'https://res.cloudinary.com/znbhjevm/image/upload/f_auto,q_auto,w_1200/v1786735401/33e36867-e1e5-4785-bbf1-8255a659662e.png',
+  defaultImage: 'https://taxi-in-tirupati.com/uploads/5-Tirupati-Travel-Package-860x510.webp',
   defaultTitle: 'Taxi in Tirupati – Book AC Cabs 24/7 for Temple Tours & Airport Transfers',
-  defaultDescription: 'Book reliable taxi in Tirupati, airport taxis, temple tours and South India pilgrimage packages with Taxi in Tirupati. 24/7 verified AC cabs with professional drivers.'
+  defaultDescription: 'Book reliable taxi in Tirupati, Bangalore to Tirupati cab, Hyderabad to Tirupati taxi, airport pickups & South India temple tours. 24/7 verified AC cabs.',
+  defaultKeywords: 'taxi in tirupati, tirupati cab service, bangalore to tirupati taxi, hyderabad to tirupati cab, tirupati airport taxi, tirumala darshan cab'
 };
 
 export const staticPageSEO = {
   '/': {
     title: 'Taxi in Tirupati – Book AC Cabs 24/7 for Temple Tours & Airport Transfers',
-    description: 'Book verified taxi in Tirupati, airport cabs, Tirumala Balaji darshan trips and South India temple tour packages. Transparent fares, clean AC vehicles & 24/7 support.',
+    description: 'Book verified taxi in Tirupati, Bangalore to Tirupati cab, Hyderabad to Tirupati taxi, airport pickups & Tirumala Balaji darshan trips. 24/7 AC cabs.',
+    keywords: 'taxi in tirupati, tirupati taxi service, tirupati cab booking, bangalore to tirupati cab, hyderabad to tirupati taxi, tirumala balaji darshan cab, tirupati airport taxi',
     h1: 'Travel with Trust. Journey with Blessings.'
   },
   '/about': {
@@ -33,8 +35,9 @@ export const staticPageSEO = {
     h1: 'Contact Us for Fast & Reliable Tirupati Taxi Bookings'
   },
   '/cabs': {
-    title: 'Tirupati Cabs Service – Book Outstation & Local Taxi | Taxi in Tirupati',
-    description: 'Explore verified Tirupati cab routes to Srikalahasti, Kanipakam, Vellore, Arunachalam, Chennai, Bangalore and Tirumala. Clean AC cabs with transparent tariffs.',
+    title: 'Tirupati Cabs Service – Bangalore, Hyderabad & Outstation Taxi | Taxi in Tirupati',
+    description: 'Book Tirupati outstation cabs to Bangalore, Hyderabad, Srikalahasti, Kanipakam, Vellore, Arunachalam, Chennai & Tirumala. Clean AC cabs with transparent tariffs.',
+    keywords: 'tirupati outstation cabs, bangalore to tirupati taxi fare, hyderabad to tirupati cab package, tirupati to srikalahasti cab, tirupati to kanipakam taxi, tirupati to vellore cab',
     h1: 'Tirupati Cabs & Outstation Taxi Services'
   },
   '/tirupati-cabs-service': {
