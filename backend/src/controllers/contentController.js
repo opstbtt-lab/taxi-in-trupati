@@ -239,9 +239,9 @@ export const createBlog = async (req, res) => {
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         id, slug, b.title, b.category || 'Pilgrimage',
-        b.author || 'Balaji Travels', b.date || '2026', b.readTime || '5 MIN READ',
-        b.image ?? null, b.snippet ?? null, JSON.stringify(b.fullContent || {}),
-        JSON.stringify(b.highlights || []), JSON.stringify(b.quickFacts || {}),
+        b.author || 'Balaji Travels', b.date || '2026', b.readTime || b.read_time || '5 MIN READ',
+        b.image ?? null, b.snippet ?? null, JSON.stringify(b.fullContent || b.full_content || {}),
+        JSON.stringify(b.highlights || []), JSON.stringify(b.quickFacts || b.quick_facts || {}),
         JSON.stringify(b.tags || []), b.views || '1,000+', b.featured ? 1 : 0
       ]
     );
@@ -261,11 +261,35 @@ export const updateBlog = async (req, res) => {
         title = COALESCE(?, title),
         slug = COALESCE(?, slug),
         category = COALESCE(?, category),
+        author = COALESCE(?, author),
+        date = COALESCE(?, date),
+        read_time = COALESCE(?, read_time),
         image = COALESCE(?, image),
         snippet = COALESCE(?, snippet),
+        full_content = COALESCE(?, full_content),
+        highlights = COALESCE(?, highlights),
+        quick_facts = COALESCE(?, quick_facts),
+        tags = COALESCE(?, tags),
+        featured = COALESCE(?, featured),
         updated_at = CURRENT_TIMESTAMP
       WHERE id = ? OR slug = ?`,
-      [b.title ?? null, b.slug ?? null, b.category ?? null, b.image ?? null, b.snippet ?? null, id, id]
+      [
+        b.title ?? null,
+        b.slug ?? null,
+        b.category ?? null,
+        b.author ?? null,
+        b.date ?? null,
+        b.readTime ?? b.read_time ?? null,
+        b.image ?? null,
+        b.snippet ?? null,
+        (b.fullContent ?? b.full_content) !== undefined ? JSON.stringify(b.fullContent ?? b.full_content) : null,
+        b.highlights !== undefined ? JSON.stringify(b.highlights) : null,
+        (b.quickFacts ?? b.quick_facts) !== undefined ? JSON.stringify(b.quickFacts ?? b.quick_facts) : null,
+        b.tags !== undefined ? JSON.stringify(b.tags) : null,
+        b.featured !== undefined ? (b.featured ? 1 : 0) : null,
+        id,
+        id
+      ]
     );
     const [rows] = await pool.execute('SELECT * FROM blogs WHERE id = ? OR slug = ? LIMIT 1', [id, id]);
     res.json({ success: true, data: rows[0] });
